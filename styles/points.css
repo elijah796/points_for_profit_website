@@ -251,9 +251,12 @@
   outline: none;
 }
 
-.pfp-btn:disabled {
+.pfp-btn:disabled,
+.pfp-btn.is-disabled,
+.pfp-btn[aria-disabled="true"] {
   opacity: 0.5;
   cursor: not-allowed;
+  pointer-events: none;
   transform: none;
   box-shadow: none;
 }
@@ -956,9 +959,17 @@
 
 /* ---------- Public login chooser (/login.html) ---------- */
 .pfp-chooser-main {
+  width: 100%;
   max-width: 1000px;
   margin: 0 auto;
   padding: 3rem 1rem 1rem;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.pfp-chooser-alert {
+  max-width: 760px;
+  margin: 0 auto 1.5rem;
 }
 
 .pfp-chooser-header {
@@ -981,7 +992,7 @@
 
 .pfp-chooser-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 1.5rem;
   max-width: 760px;
   margin: 0 auto;

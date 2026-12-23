@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Points for Profit is a network that connects local businesses and non-profits to create a cycle of support.">
+  <title>Page not found · Points For Profit</title>
+  <link rel="stylesheet" href="/styles/navMenu.css">
+  <link rel="stylesheet" href="/index.css">
+  <link rel="stylesheet" href="/styles/points.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap">
+  </noscript>
+</head>
+<body class="pfp-body">
+  <header class="pfp-login-header">
+    <img src="/images/points_for_profit_logo.webp" alt="Points For Profit logo" class="pfp-login-logo">
+    <div>
+      <div class="pfp-login-brand">Points For Profit</div>
+      <div class="pfp-login-site-label">Shop Local. Serve Local. Sustain Local.</div>
+    </div>
+  </header>
+
+  <main class="pfp-main" role="main" aria-label="Page not found">
+    <section class="pfp-card pfp-center-card">
+      <h1>Page not found</h1>
+      <p class="pfp-muted" id="not-found-text">That page does not exist on this site.</p>
+      <div class="pfp-button-row" style="justify-content: center;">
+        <a class="pfp-btn pfp-btn-primary" href="/">Go to the home page</a>
+        <a class="pfp-btn pfp-btn-light" id="not-found-login" href="/login.html">Go to Log in</a>
+        <a class="pfp-btn pfp-btn-light" id="not-found-contact" href="/#contact" hidden>Contact Points For Profit</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pfp-footer">
+    <div class="pfp-footer-card">
+      <p><strong>Points For Profit</strong> · Albany, Oregon</p>
+      <p>Shop Local. Serve Local. Sustain Local.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var path = window.location.pathname;
+      var isPointsPath = path === '/nonprofit' || path.indexOf('/nonprofit/') === 0 ||
+        path === '/manager' || path.indexOf('/manager/') === 0;
+      if (!isPointsPath) return;
+
+      var text = document.getElementById('not-found-text');
+      var login = document.getElementById('not-found-login');
+      var contact = document.getElementById('not-found-contact');
+      if (text) {
+        text.textContent = 'The Nonprofit and Manager login pages are not part of this copy of the website. ' +
+          'They need the Points For Profit app server. Contact Points For Profit if you need to log in.';
+      }
+      if (login) login.hidden = true;
+      if (contact) contact.hidden = false;
+    })();
+  </script>
+</body>
+</html>

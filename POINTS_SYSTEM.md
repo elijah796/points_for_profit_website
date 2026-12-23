@@ -355,8 +355,12 @@ points system. `Netlify` now contains all of `main` plus the points system;
 `main` itself does not have the points system yet.
 
 GitHub Pages and Netlify's static site hosting only serve files. They cannot
-run the Node server's logins, SQLite database, receipt storage, or OCR. To put
-the points system online, the site must be served by the Node server:
+run the Node server's logins, SQLite database, receipt storage, or OCR. On a
+static host, the login chooser (`/login.html`) checks for the app server,
+shows a note, and disables the two login buttons; missing pages (including
+`/nonprofit/...` and `/manager/...`) use `404.html`, which explains that
+those sites need the app server. To put the points system online, the site
+must be served by the Node server:
 
 1. **Create a Render.com account** and choose **New → Blueprint**, then pick this
    repository and the branch you will deploy (`Netlify`, which already has
