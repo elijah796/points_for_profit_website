@@ -1,0 +1,20 @@
+{
+  "name": "points-for-profit-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Points For Profit public website plus the login-protected nonprofit and manager points system.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "make-snapshot": "node server/make-snapshot.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "tesseract.js": "^6.0.1"
+  }
+}

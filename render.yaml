@@ -1,0 +1,32 @@
+# Render.com blueprint for the Points For Profit website + points system.
+# See POINTS_SYSTEM.md for the full go-live steps.
+services:
+  - type: web
+    name: points-for-profit
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /
+    disk:
+      name: pfp-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: MANAGER_EMAIL
+        sync: false
+      - key: MANAGER_PASSWORD
+        sync: false
+      - key: MANAGER_NAME
+        value: Points For Profit Manager
+      - key: BUSINESSES_SHEET_CSV_URL
+        value: https://docs.google.com/spreadsheets/d/e/2PACX-1vQ-XPz-V45c65V0dgl4wOkxBxtmQxvEkxyAr0PRVTJXy6UgXhXwvyhmiahvO_pupp8aLfF1-q1dlbLX/pub?gid=0&single=true&output=csv
+      - key: NONPROFITS_SHEET_CSV_URL
+        value: https://docs.google.com/spreadsheets/d/e/2PACX-1vTAHDBExdx8UOIb-6x_Y4VBY0kVXGeP3xetxg1O63uw6SmW0lRmv3yJBm8HQ77L8pNBNdyQXkn5nk6I/pub?gid=0&single=true&output=csv
+      # Optional: OCR.space free API key. Without it, local OCR (tesseract.js) is used.
+      - key: OCR_SPACE_API_KEY
+        sync: false

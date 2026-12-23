@@ -1,0 +1,603 @@
+{
+  "synced_at": "2026-12-23T00:43:05.554Z",
+  "sources": {
+    "businesses": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ-XPz-V45c65V0dgl4wOkxBxtmQxvEkxyAr0PRVTJXy6UgXhXwvyhmiahvO_pupp8aLfF1-q1dlbLX/pub?gid=0&single=true&output=csv",
+    "nonprofits": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTAHDBExdx8UOIb-6x_Y4VBY0kVXGeP3xetxg1O63uw6SmW0lRmv3yJBm8HQ77L8pNBNdyQXkn5nk6I/pub?gid=0&single=true&output=csv"
+  },
+  "organizations": [
+    {
+      "kind": "business",
+      "name": "Albany Toyota-Clear",
+      "category": "Auto Sales New & Used",
+      "description": "",
+      "tags": "#Pinnacle Partner",
+      "site_url": "https://www.albanytoyota.net/",
+      "is_pinnacle": 1
+    },
+    {
+      "kind": "business",
+      "name": "Bi-Mart",
+      "category": "Retail & Sporting Goods",
+      "description": "Employee owned real values everyday",
+      "tags": "#Pinnacle Partner",
+      "site_url": "https://www.bimart.com/",
+      "is_pinnacle": 1
+    },
+    {
+      "kind": "business",
+      "name": "Country Financial / Michelle Morford",
+      "category": "Insurance (Auto/Home/Life)",
+      "description": "",
+      "tags": "#Pinnacle Partner",
+      "site_url": "https://advisors.countryfinancial.com/usa/or/albany/michelle-morford",
+      "is_pinnacle": 1
+    },
+    {
+      "kind": "business",
+      "name": "Pizza Hut",
+      "category": "Restaurant-Pizza",
+      "description": "",
+      "tags": "#Pinnacle Partner",
+      "site_url": "https://locations.pizzahut.com/or/albany/2215-14th-ave-se",
+      "is_pinnacle": 1
+    },
+    {
+      "kind": "business",
+      "name": "Rife's Home Furniture & Mattress",
+      "category": "Furniture & Mattress store",
+      "description": "",
+      "tags": "#Pinnacle Partner",
+      "site_url": "https://www.rifeshomefurnitureonline.com/",
+      "is_pinnacle": 1
+    },
+    {
+      "kind": "business",
+      "name": "Suzie Self Financial",
+      "category": "Retirement/Wealth Specialist",
+      "description": "",
+      "tags": "#Pinnacle Partner",
+      "site_url": "https://suzieself.com/",
+      "is_pinnacle": 1
+    },
+    {
+      "kind": "business",
+      "name": "Willamette Valley Christian Supply & Hallmark Gold Crown",
+      "category": "Christian Retail",
+      "description": "",
+      "tags": "#Pinnacle Partner",
+      "site_url": "https://www.willamettevalleychristiansupply.com/",
+      "is_pinnacle": 1
+    },
+    {
+      "kind": "business",
+      "name": "4 Seasons Farmers Market",
+      "category": "Farmers Market",
+      "description": "Local, Eggs, Dairy and Meat",
+      "tags": "",
+      "site_url": "https://4seasonslebanon.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Albany Animal Hospital Inc",
+      "category": "Veterinarian",
+      "description": "Dogs, Cats & Exotics",
+      "tags": "",
+      "site_url": "https://www.albanyanimalhospital.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "American Rooter",
+      "category": "Plumbing",
+      "description": "",
+      "tags": "",
+      "site_url": "https://americanrooteralbany.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Berlee's Fancies",
+      "category": "Gifts and Gift Baskets",
+      "description": "",
+      "tags": "",
+      "site_url": "https://berleesfancies.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Best Western Plus Prairie Inn",
+      "category": "Motel",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.reservationdesk.com/hotel/6127ec8/best-western-plus-prairie-inn-albany-or/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "The Chicken Shanty",
+      "category": "Restaurant-Fresh Chicken",
+      "description": "",
+      "tags": "",
+      "site_url": "https://theshanty.menu/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Crabtree Automotive",
+      "category": "Auto Repair",
+      "description": "Established in 1979",
+      "tags": "",
+      "site_url": "https://www.crabtreeautorepair.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Elmer's of Albany",
+      "category": "Restaurant-Breakfest, Lunch & Dinner",
+      "description": "",
+      "tags": "",
+      "site_url": "https://eatatelmers.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Expressions in Bloom",
+      "category": "Flowers/Gifts/ Tuxedo Rental",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.inbloom.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Northwest Financial Insurance",
+      "category": "Health Insurance & Medicare",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.nwf-insurance.com/donna-green/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Gregory Home Team",
+      "category": "Real Estate",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.gregoryhometeam.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Grocery Outlet in Albany",
+      "category": "Food Outlet Store",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.groceryoutlet.com/circulars/storeid/148",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Grocery Outlet in Lebanon",
+      "category": "Food Outlet Store",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.groceryoutlet.com/circulars/storeid/252",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Haven's Urban Movement",
+      "category": "Dance Company",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.havensurbanmovement.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Heritage Mall",
+      "category": "Malls",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.heritagemall.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "HighPoints",
+      "category": "Media/Print",
+      "description": "",
+      "tags": "",
+      "site_url": "https://drive.google.com/drive/folders/1T5ye9c72YkucPifFDWRMm6gSk6cG9Rst",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "ImagineWeb",
+      "category": "Web Design/Development",
+      "description": "We Imagine. We Build.",
+      "tags": "#Affordability, #Style",
+      "site_url": "https://imagineweb.org/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "InSpirit Marketing Inc",
+      "category": "Events/Media Buying/Marketing",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.facebook.com/share/14aEe8VG7Mz/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "J & C Barbecue and Grill",
+      "category": "BBQ Restaurant & Catering",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.jcbbque.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Jano's Trophies",
+      "category": "Trophies/Awards",
+      "description": "",
+      "tags": "",
+      "site_url": "https://janostrophies.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "KGAL / KSHO",
+      "category": "Media/Radio",
+      "description": "",
+      "tags": "",
+      "site_url": "https://kgal.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Linn County Fair & EXPO",
+      "category": "Event Center/Venue",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.linncountyor.gov/fair-expo",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Linn Lanes",
+      "category": "Bowling",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.linnlanes.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Monarch Medical Weight Loss Center",
+      "category": "Medical Weight Loss",
+      "description": "",
+      "tags": "",
+      "site_url": "https://monarchmedical.net/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "National Business Solutions",
+      "category": "Copiers/Printers/IT",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.forbizsolutions.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "NW Apparel & Graphics",
+      "category": "Specialty Apparel/Embroidery",
+      "description": "",
+      "tags": "",
+      "site_url": "https://nwapparelandgraphics.com/NWApparelAndGraphics/shop/home",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Qdoba Mexican Eats",
+      "category": "Fast-Casual Mexican Restaurant",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.qdoba.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Santiam CPR",
+      "category": "Emergency Training",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.santiamcpr.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Santiam Wedding & Event Center",
+      "category": "Wedding/Events/Rentals",
+      "description": "",
+      "tags": "",
+      "site_url": "https://santiamplace.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Sengence / Pretty Country",
+      "category": "Skincare/Makeup",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.facebook.com/prettycountry4/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "She Built the Brand",
+      "category": "Digital Marketing",
+      "description": "",
+      "tags": "",
+      "site_url": "https://shebuiltthebrand.co/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Smith Glass",
+      "category": "Commercial & Residential Glass",
+      "description": "On the Cutting Edge - Since 1945",
+      "tags": "",
+      "site_url": "https://smith-glass.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Spinware",
+      "category": "Phones, Tech Sales and Repair",
+      "description": "",
+      "tags": "",
+      "site_url": "https://spinwareinc.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Sudz in the Bucket",
+      "category": "Cleaning Services",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.sudsinbucket.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Sugar Vibes Donut Company",
+      "category": "Donuts",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.facebook.com/sugarvibesdonutco/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Tallman brewing & Food Carts in Lebanon",
+      "category": "Brewing & Food Carts",
+      "description": "",
+      "tags": "",
+      "site_url": "https://tallmanbrewing.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Taqueria Alonzo and Dos Arbolitos",
+      "category": "Restaurant-Mexican",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.alonzotaqueria.com/menus",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Timber Linn Chiropractic",
+      "category": "Chiropractor",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.timberlinnchiropractic.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Thomas Garage Door",
+      "category": "Service and Installations",
+      "description": "",
+      "tags": "",
+      "site_url": "https://thomasgdoor.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Victory Pest Control",
+      "category": "Pest Control",
+      "description": "",
+      "tags": "",
+      "site_url": "https://victorypestcontrol33.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "business",
+      "name": "Visiting Angels",
+      "category": "Living Assitance Services",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.visitingangels.com/albanyor/home",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "American Legion Post 11",
+      "category": "Veteran Organization",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.facebook.com/profile.php/?id=61568195661151",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "Be SMART",
+      "category": "Gun Safety",
+      "description": "",
+      "tags": "",
+      "site_url": "https://besmartforkids.org/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "Church in Motion",
+      "category": "Church",
+      "description": "",
+      "tags": "",
+      "site_url": "https://churchinmotionalbany.wordpress.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "Compassion Ministries",
+      "category": "Mental Health Needs",
+      "description": "",
+      "tags": "",
+      "site_url": "https://compassionministriesinc.org/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "Cumberland Community Events Center",
+      "category": "Community Center",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.albanycumberland.org/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "Cummings Racing",
+      "category": "Racing Team",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.facebook.com/share/1Cz3L9ZCZY/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "Et Cetera Thrift Shop",
+      "category": "MCC Thrift Shop",
+      "description": "",
+      "tags": "",
+      "site_url": "https://etcthriftshoplebanon.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "Helping Hands of Albany",
+      "category": "Homeless Shelter",
+      "description": "Building Hope for Humanity",
+      "tags": "",
+      "site_url": "https://www.albanyhelpinghands.org/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "K-9 for Kira",
+      "category": "Charity",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.facebook.com/share/1FkVj4xpQq/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "Lebanon Soup Kitchen",
+      "category": "Soup Kitchen",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.lebanonsoupkitchen.org/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "Linn County Animal Rescue (LCAR)",
+      "category": "Animal Rescue",
+      "description": "",
+      "tags": "",
+      "site_url": "https://lcarhorse.org/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "People United for the Resque and Rehoming of Cats (PURR)",
+      "category": "Animal Rescue",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.facebook.com/share/1EPG2wizcw/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "St Edward's Youth Ministry",
+      "category": "Catholic Youth Ministry",
+      "description": "",
+      "tags": "",
+      "site_url": "https://st-edwards.org/youth-ministry",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "Steve Harris Oxford House",
+      "category": "Sober Living Homes",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.oxfordhouse.org/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "Veterans Community Center",
+      "category": "Community Center",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.facebook.com/profile.php?id=61554434584751#",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "Wapiti Bowman",
+      "category": "Archery Range",
+      "description": "",
+      "tags": "",
+      "site_url": "https://wapitibowmen.com/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "We Love McKenzie",
+      "category": "Charity",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.facebook.com/groups/welovemckenzieandesen/",
+      "is_pinnacle": 0
+    },
+    {
+      "kind": "nonprofit",
+      "name": "West Albany Cheer - Lana Hull",
+      "category": "Cheerleading",
+      "description": "",
+      "tags": "",
+      "site_url": "https://www.facebook.com/westalbanyhisteppers/",
+      "is_pinnacle": 0
+    }
+  ]
+}

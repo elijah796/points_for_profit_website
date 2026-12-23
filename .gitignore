@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Local environment and secrets
+.env
+.env.*
+
+# Live database, uploaded receipts, OCR cache (never commit user data)
+data/points.db
+data/points.db-*
+data/uploads/
+data/tesseract/
+data/tmp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
