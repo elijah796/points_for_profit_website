@@ -347,19 +347,21 @@ that is **not** committed). Never commit `.env`.
 
 ## 11. Going live
 
-The pull request for this work targets the **`Netlify`** branch. That branch is
-an older copy of the public site with no unique commits of its own: it sits
-behind `main`, so the pull request also brings the `Netlify` branch up to date
-with `main` (current WebP images, mobile menu fixes, and contact updates) plus
-the points system.
+Pull request #20 merged this work into the **`Netlify`** branch. Before that
+merge, `Netlify` was an older copy of the public site with no unique commits of
+its own and sat behind `main`, so the merge also brought it up to date with
+`main` (current WebP images, mobile menu fixes, and contact updates) plus the
+points system. `Netlify` now contains all of `main` plus the points system;
+`main` itself does not have the points system yet.
 
 GitHub Pages and Netlify's static site hosting only serve files. They cannot
 run the Node server's logins, SQLite database, receipt storage, or OCR. To put
 the points system online, the site must be served by the Node server:
 
 1. **Create a Render.com account** and choose **New → Blueprint**, then pick this
-   repository and the branch you will deploy (`Netlify` or `main` after
-   merging). Render reads `render.yaml` and creates a Node web service with a
+   repository and the branch you will deploy (`Netlify`, which already has
+   this work, or `main` after it is merged there). Render reads `render.yaml`
+   and creates a Node web service with a
    1 GB persistent disk mounted at `/var/data`.
    (Equivalent steps on any Node host: build `npm ci --omit=dev`, start
    `npm start`, attach a persistent disk, set the environment variables above.)
@@ -370,28 +372,34 @@ the points system online, the site must be served by the Node server:
 3. **Deploy.** Check `https://<your-render-url>/` shows the public site and
    `/login.html` shows the two login choices. Log in as the manager and add
    nonprofit accounts under **Accounts**.
-4. **Move the domain `pointsforprofit.org`** from GitHub Pages to the Node host:
-   in Render, add the custom domain `pointsforprofit.org` (and `www` if used),
+4. **Move the domain `pointsforprofit.org`** from its current static host
+   (GitHub Pages, or Netlify if it is connected to that branch) to the Node
+   host: in Render, add the custom domain `pointsforprofit.org` (and `www` if
+   used),
    then change the DNS records at the domain registrar to the values Render
    shows. Remove the old GitHub Pages DNS records only when the new host is
    verified. The `CNAME` file in the repository is not used by Render and can
    stay as it is.
-5. **Important before merging:** merging into `Netlify` updates the public site
-   on Netlify if Netlify is connected to that branch (merging into `main`
-   updates GitHub Pages). The new “Log in” links point to `/login.html`,
-   `/nonprofit/login`, and `/manager/login`. The two points sites work only on
-   the Node host, so **deploy the Node host and move the domain before (or at
-   the same time as) merging** so the login link does not lead to a missing
-   page. If the public site must stay on Netlify static hosting, the points
-   backend still needs a Node-capable host with a persistent disk (or a later
-   move to a managed database and file storage); Netlify static hosting alone
-   cannot run it.
+5. **Important before publishing:** the `Netlify` branch now contains this
+   work (and `main` will after it is merged there). If Netlify is connected to
+   `Netlify`, or GitHub Pages to `main`, that branch's public site will show
+   the new “Log in” links pointing to `/login.html`, `/nonprofit/login`, and
+   `/manager/login`. The two points sites work only on the Node host, so
+   **deploy the Node host and move the domain before (or at the same time as)
+   publishing that branch** so the login link does not lead to a missing page.
+   If the public site must stay on Netlify static hosting, the points backend
+   still needs a Node-capable host with a persistent disk (or a later move to
+   a managed database and file storage); Netlify static hosting alone cannot
+   run it.
 6. **Backups:** the database and receipt files live in the disk at
    `DATA_DIR` (`/var/data` on Render). Back up that disk/folder regularly (for
    example Render disk snapshots or a scheduled copy of `points.db` and
    `uploads/`).
 
-The repository files are the same as before plus the new server, styles, and
-points pages. No existing page content, business directory, or style was
-changed except adding the “Log in” navigation link and the new `login.html`
-chooser page.
+Compared with `main`, the repository files are the same as before plus the new
+server, styles, and points pages; the only change to existing public pages is
+the added “Log in” navigation link and the new `login.html` chooser page.
+Because the old `Netlify` branch was behind `main`, the merge into `Netlify`
+also replaced old PNG image assets with the WebP images and menu/contact
+updates that `main` already had. No existing page content, business directory,
+or style was removed or rewritten by this work.
