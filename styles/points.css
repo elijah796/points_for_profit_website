@@ -103,7 +103,6 @@
 
 .pfp-nav-home:hover,
 .pfp-nav-home:focus {
-  background: rgba(255, 255, 255, 0.18);
   border-color: #fff;
 }
 
@@ -114,6 +113,34 @@
 
 .pfp-logout-form {
   margin: 0;
+}
+
+/* Narrow desktop and tablet: tighter spacing so the manager top bar keeps
+   the same rows as before the Main Site link was added (one row when it
+   fits, and no lone Log out button). Wide desktops keep the roomy spacing. */
+@media (min-width: 701px) and (max-width: 1439px) {
+  .pfp-topbar {
+    padding: 0.6rem 0.85rem;
+    column-gap: 0.6rem;
+  }
+
+  .pfp-brand {
+    gap: 0.55rem;
+  }
+
+  .pfp-nav-links {
+    gap: 0.15rem;
+  }
+
+  .pfp-nav-link {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
+
+  .pfp-logout-form .pfp-btn-small {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
 }
 
 /* ---------- Main layout ---------- */
