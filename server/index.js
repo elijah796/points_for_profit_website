@@ -1,5 +1,6 @@
 'use strict';
 
+const os = require('node:os');
 const path = require('node:path');
 const express = require('express');
 
@@ -18,7 +19,25 @@ const { createNonprofitRouter } = require('./routes-nonprofit');
 const { createManagerRouter } = require('./routes-manager');
 
 const ROOT = path.join(__dirname, '..');
-const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, 'data');
+
+// Folder for points.db and uploads/.
+// - DATA_DIR can be an absolute path, a relative path, or start with "~" for
+//   the user's home folder (for example DATA_DIR=~/pfp-data).
+// - Hostinger Web/Cloud apps run from a .../hbuilds/... folder that is replaced
+//   on every deploy, so when DATA_DIR is not set there, use ~/pfp-data so
+//   accounts and receipts survive deploys.
+function resolveDataDir(value) {
+  const raw = String(value || '').trim();
+  if (raw) {
+    if (raw === '~') return os.homedir();
+    if (raw.startsWith('~/') || raw.startsWith('~\\')) return path.join(os.homedir(), raw.slice(2));
+    return path.resolve(raw);
+  }
+  if (/(^|[\\/])hbuilds([\\/]|$)/.test(ROOT)) return path.join(os.homedir(), 'pfp-data');
+  return path.join(ROOT, 'data');
+}
+
+const DATA_DIR = resolveDataDir(process.env.DATA_DIR);
 const PORT = Number(process.env.PORT || 3000);
 
 const db = openDb(DATA_DIR);
