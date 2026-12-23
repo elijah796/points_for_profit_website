@@ -347,12 +347,20 @@ that is **not** committed). Never commit `.env`.
 
 ## 11. Going live
 
-GitHub Pages only serves static files. To put the points system online, the
-site must be served by the Node server:
+The pull request for this work targets the **`Netlify`** branch. That branch is
+an older copy of the public site with no unique commits of its own: it sits
+behind `main`, so the pull request also brings the `Netlify` branch up to date
+with `main` (current WebP images, mobile menu fixes, and contact updates) plus
+the points system.
+
+GitHub Pages and Netlify's static site hosting only serve files. They cannot
+run the Node server's logins, SQLite database, receipt storage, or OCR. To put
+the points system online, the site must be served by the Node server:
 
 1. **Create a Render.com account** and choose **New → Blueprint**, then pick this
-   repository and branch. Render reads `render.yaml` and creates a Node web
-   service with a 1 GB persistent disk mounted at `/var/data`.
+   repository and the branch you will deploy (`Netlify` or `main` after
+   merging). Render reads `render.yaml` and creates a Node web service with a
+   1 GB persistent disk mounted at `/var/data`.
    (Equivalent steps on any Node host: build `npm ci --omit=dev`, start
    `npm start`, attach a persistent disk, set the environment variables above.)
 2. **Set environment variables in the host dashboard:**
@@ -368,12 +376,16 @@ site must be served by the Node server:
    shows. Remove the old GitHub Pages DNS records only when the new host is
    verified. The `CNAME` file in the repository is not used by Render and can
    stay as it is.
-5. **Important about GitHub Pages until then:** merging this branch into `main`
-   updates the public GitHub Pages site. The new “Log in” links point to
-   `/login.html`, `/nonprofit/login`, and `/manager/login`. Those paths work
-   only on the Node host, so **deploy the Node host and move the domain before
-   (or at the same time as) merging to `main`** so the login link does not lead
-   to a missing page on GitHub Pages.
+5. **Important before merging:** merging into `Netlify` updates the public site
+   on Netlify if Netlify is connected to that branch (merging into `main`
+   updates GitHub Pages). The new “Log in” links point to `/login.html`,
+   `/nonprofit/login`, and `/manager/login`. The two points sites work only on
+   the Node host, so **deploy the Node host and move the domain before (or at
+   the same time as) merging** so the login link does not lead to a missing
+   page. If the public site must stay on Netlify static hosting, the points
+   backend still needs a Node-capable host with a persistent disk (or a later
+   move to a managed database and file storage); Netlify static hosting alone
+   cannot run it.
 6. **Backups:** the database and receipt files live in the disk at
    `DATA_DIR` (`/var/data` on Render). Back up that disk/folder regularly (for
    example Render disk snapshots or a scheduled copy of `points.db` and
