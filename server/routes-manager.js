@@ -505,10 +505,10 @@ function createManagerRouter({ db, dataDir, upload }) {
       ? adjustments
           .map(
             (a) => `<tr>
-              <td>${esc(formatPoints(a.points))}</td>
-              <td>${esc(a.reason)}</td>
-              <td>${esc(a.user_name || a.user_email || 'Manager')}</td>
-              <td>${esc(a.created_at.slice(0, 16).replace('T', ' '))} UTC</td>
+              <td data-label="Points">${esc(formatPoints(a.points))}</td>
+              <td data-label="Reason">${esc(a.reason)}</td>
+              <td data-label="By">${esc(a.user_name || a.user_email || 'Manager')}</td>
+              <td data-label="When">${esc(a.created_at.slice(0, 16).replace('T', ' '))} UTC</td>
             </tr>`
           )
           .join('')
@@ -1414,7 +1414,7 @@ function createManagerRouter({ db, dataDir, upload }) {
 
   router.get('/organizations', (req, res) => {
     const orgs = allOrgs();
-    const sync = getSyncState();
+    const sync = getSyncState(db);
     const syncLine = sync
       ? `${sync.last_success_at ? `Last successful sync: ${esc(sync.last_success_at.slice(0, 16).replace('T', ' '))} UTC (${Number(sync.business_count)} businesses, ${Number(sync.nonprofit_count)} nonprofits).` : 'No successful sync yet.'} ${sync.last_result ? esc(sync.last_result) : ''}`
       : 'No sheet sync has run yet.';
