@@ -311,7 +311,7 @@ arithmetic from cents, so they never lose precision.
 | `MANAGER_PASSWORD` | First setup | — | Password for that first manager account (at least 8 characters). |
 | `MANAGER_NAME` | No | `Points For Profit Manager` | Display name for that account. |
 | `PORT` | No | `3000` | Port the server listens on (Render sets this). |
-| `DATA_DIR` | No | `<repo>/data` | Folder for `points.db` and `uploads/`. Use a persistent disk path in production (for example `/var/data`). |
+| `DATA_DIR` | No | `<repo>/data` (or `~/pfp-data` on Hostinger, see section 11) | Folder for `points.db` and `uploads/`. A leading `~` means the user's home folder (for example `~/pfp-data`). Use a persistent path in production (for example `/var/data` on Render). |
 | `BUSINESSES_SHEET_CSV_URL` | No | Published business sheet URL | Businesses CSV (Google Sheet tab `gid=0`). |
 | `NONPROFITS_SHEET_CSV_URL` | No | Published nonprofit sheet URL | Nonprofits CSV (same as the Non-Profits page). |
 | `SHEET_SYNC_ON_START` | No | `true` | Set to `false` to skip the startup sheet sync. |
@@ -360,7 +360,8 @@ static host, the login chooser (`/login.html`) checks for the app server,
 shows a note, and disables the two login buttons; missing pages (including
 `/nonprofit/...` and `/manager/...`) use `404.html`, which explains that
 those sites need the app server. To put the points system online, the site
-must be served by the Node server:
+must be served by the Node server. The Render.com steps come first (a
+blueprint is included); Hostinger Web/Cloud hosting is described after them.
 
 1. **Create a Render.com account** and choose **New → Blueprint**, then pick this
    repository and the branch you will deploy (`Netlify`, which already has
@@ -396,9 +397,48 @@ must be served by the Node server:
    a managed database and file storage); Netlify static hosting alone cannot
    run it.
 6. **Backups:** the database and receipt files live in the disk at
-   `DATA_DIR` (`/var/data` on Render). Back up that disk/folder regularly (for
-   example Render disk snapshots or a scheduled copy of `points.db` and
-   `uploads/`).
+   `DATA_DIR` (`/var/data` on Render, `~/pfp-data` on Hostinger). Back up that
+   disk/folder regularly (for example disk snapshots or a scheduled copy of
+   `points.db` and `uploads/`).
+
+### Hostinger Web or Cloud hosting (alternative to Render)
+
+Hostinger's Node.js app hosting also works, including the Free plan with a
+temporary `*.hostingersite.com` address for testing.
+
+1. In hPanel open **Websites** → **Create site** → **Web App**. Pick a domain,
+   or click **Continue with temporary domain** for testing. On **Deploy your
+   web app**, choose **Import your Git repository**, connect GitHub, and pick
+   this repository and the branch to deploy (`Netlify`).
+2. Build settings: **Node.js 24**, runtime **Node.js**, package manager npm,
+   entry file `server/index.js`. Leave the build command and output directory
+   empty. Saving the settings deploys the app.
+3. Environment variables (website dashboard → **Environment variables**):
+   - `MANAGER_EMAIL` and `MANAGER_PASSWORD` (the first manager login),
+   - optional `MANAGER_NAME`,
+   - optional `OCR_SPACE_API_KEY` for faster receipt reading,
+   - `DATA_DIR` is optional on Hostinger. When the app runs from Hostinger's
+     `hbuilds` folder and `DATA_DIR` is not set, it stores `points.db` and
+     `uploads/` in `~/pfp-data` (the home folder, for example
+     `/home/u123456789/pfp-data`), which deploys do not replace. You can also
+     set `DATA_DIR=~/pfp-data` or the full path yourself. The startup log
+     prints `Data directory: ...` so you can confirm it.
+   Saving environment variables redeploys the app.
+4. Open the temporary address, check `/` and `/login.html`, then log in at
+   `/manager/login` and add nonprofit accounts under **Accounts**.
+5. To see the full home folder path, open **Files → FTP Accounts** and read the
+   root folder path under **Create New FTP account** (it looks like
+   `/home/u123456789/domains/...`; the part before `/domains` is the home
+   folder). The File Manager's **All hosting files** view shows folders only,
+   not the server path.
+
+Hostinger limits on Web/Cloud plans: the app stops after a period without
+visitors and starts again on the next request; each request is stopped after
+120 seconds; always-running background workers are not supported. Logins and
+saves are fast. The sheet sync runs on each start and the manager has a
+**Sync now** button. Receipt OCR is slower on shared CPU; an
+`OCR_SPACE_API_KEY` makes it faster. For heavy use or no idle stops, use a
+VPS or Render.
 
 Compared with `main`, the repository files are the same as before plus the new
 server, styles, and points pages; the only change to existing public pages is
