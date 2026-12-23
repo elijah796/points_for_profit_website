@@ -403,8 +403,10 @@ blueprint is included); Hostinger Web/Cloud hosting is described after them.
 
 ### Hostinger Web or Cloud hosting (alternative to Render)
 
-Hostinger's Node.js app hosting also works, including the Free plan with a
-temporary `*.hostingersite.com` address for testing.
+Hostinger's Node.js app hosting also works. The Free plan is enough for a
+test: 1 Node.js website, 1 CPU core, 512 MB RAM, 1 GB storage, and a free
+temporary `*.hostingersite.com` address with SSL for 12 months. The Free plan
+has no SSH or FTP access.
 
 1. In hPanel open **Websites** → **Create site** → **Web App**. Pick a domain,
    or click **Continue with temporary domain** for testing. On **Deploy your
@@ -421,24 +423,30 @@ temporary `*.hostingersite.com` address for testing.
      `hbuilds` folder and `DATA_DIR` is not set, it stores `points.db` and
      `uploads/` in `~/pfp-data` (the home folder, for example
      `/home/u123456789/pfp-data`), which deploys do not replace. You can also
-     set `DATA_DIR=~/pfp-data` or the full path yourself. The startup log
-     prints `Data directory: ...` so you can confirm it.
-   Saving environment variables redeploys the app.
+     set `DATA_DIR=~/pfp-data` or the full path yourself.
+   Saving environment variables redeploys the app. To see which folder the app
+   chose, open **Runtime Logs** in the website dashboard sidebar and look for
+   `Data directory: ...` after the restart.
 4. Open the temporary address, check `/` and `/login.html`, then log in at
    `/manager/login` and add nonprofit accounts under **Accounts**.
-5. To see the full home folder path, open **Files → FTP Accounts** and read the
-   root folder path under **Create New FTP account** (it looks like
+5. `~/pfp-data` belongs to the hosting account, not to one app. Keep Hostinger
+   pull request previews turned off in production, or give each app its own
+   `DATA_DIR`; otherwise the live site and previews share the same database
+   and receipts. On paid plans, **Files → FTP Accounts** shows the full home
+   path under **Create New FTP account** (it looks like
    `/home/u123456789/domains/...`; the part before `/domains` is the home
    folder). The File Manager's **All hosting files** view shows folders only,
-   not the server path.
+   not the server path. The Free plan has no FTP page, and you do not need it
+   because `~/pfp-data` is used automatically.
 
 Hostinger limits on Web/Cloud plans: the app stops after a period without
 visitors and starts again on the next request; each request is stopped after
-120 seconds; always-running background workers are not supported. Logins and
-saves are fast. The sheet sync runs on each start and the manager has a
-**Sync now** button. Receipt OCR is slower on shared CPU; an
-`OCR_SPACE_API_KEY` makes it faster. For heavy use or no idle stops, use a
-VPS or Render.
+120 seconds; always-running background workers are not supported. On the Free
+plan the site also sleeps after 7 days with no visitors; click **Wake** in the
+Hostinger dashboard to start it again. Logins and saves are fast. The sheet
+sync runs on each start and the manager has a **Sync now** button. Receipt OCR
+is slower on shared CPU (512 MB RAM on the Free plan); an `OCR_SPACE_API_KEY`
+makes it faster. For heavy use or no idle stops, use a VPS or Render.
 
 Compared with `main`, the repository files are the same as before plus the new
 server, styles, and points pages; the only change to existing public pages is
