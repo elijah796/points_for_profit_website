@@ -226,6 +226,7 @@
 
 /* ---------- Buttons ---------- */
 .pfp-btn {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -521,8 +522,8 @@
 
 .pfp-visually-hidden {
   position: absolute !important;
-  width: 1px;
-  height: 1px;
+  width: 1px !important;
+  height: 1px !important;
   padding: 0;
   margin: -1px;
   overflow: hidden;
@@ -887,6 +888,30 @@
   color: #fff;
 }
 
+.pfp-login-home {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 16px;
+}
+
+.pfp-login-home:hover .pfp-login-brand,
+.pfp-login-home:focus .pfp-login-brand {
+  text-decoration: underline;
+}
+
+.pfp-login-home:focus-visible {
+  outline: 3px solid #F9B700;
+  outline-offset: 4px;
+}
+
+.pfp-login-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
 .pfp-login-logo {
   width: 70px;
   height: 70px;
@@ -895,6 +920,7 @@
 }
 
 .pfp-login-brand {
+  display: block;
   font-size: 1.5rem;
   font-weight: 700;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
@@ -902,11 +928,16 @@
 }
 
 .pfp-login-site-label {
+  display: block;
   color: #F9B700;
   font-weight: 700;
   font-size: 0.82rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.pfp-login-back {
+  margin-top: 1rem;
 }
 
 .pfp-login-main {
@@ -955,6 +986,27 @@
   margin: 0 auto;
   font-size: 0.9rem;
   line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.pfp-footer-card + .pfp-footer-card {
+  margin-top: 0.75rem;
+}
+
+.pfp-footer a {
+  color: #33FF7A;
+}
+
+.pfp-footer-contact {
+  border-top: 4px solid #F9B700;
+}
+
+.pfp-footer-contact strong {
+  color: #F9B700;
+}
+
+.pfp-footer-contact p + p {
+  margin-top: 0.2rem;
 }
 
 /* ---------- Public login chooser (/login.html) ---------- */
@@ -1034,44 +1086,108 @@
 
 /* ---------- Mobile ---------- */
 @media (max-width: 700px) {
+  /* Top bar: not sticky on phones so the content gets the screen. Links wrap
+     onto short rows instead of hiding off screen. */
   .pfp-topbar {
-    padding: 0.5rem 0.75rem;
-    min-height: 64px;
+    position: static;
+    padding: 0.55rem 0.75rem;
+    min-height: 0;
+    gap: 0.4rem;
   }
 
   .pfp-brand img {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
   }
 
   .pfp-brand-text {
-    font-size: 1rem;
+    font-size: 0.98rem;
   }
 
   .pfp-nav-links {
     width: 100%;
+    gap: 0.25rem;
   }
 
   .pfp-nav-link {
-    font-size: 0.85rem;
-    padding: 0.45rem 0.7rem;
+    font-size: 0.84rem;
+    padding: 0.42rem 0.68rem;
   }
 
   .pfp-main {
-    padding: 1rem 0.75rem 1.5rem;
+    padding: 0.9rem 0.65rem 1.5rem;
+  }
+
+  .pfp-page-title {
+    margin-bottom: 0.9rem;
   }
 
   .pfp-page-title h1 {
-    font-size: 1.6rem;
+    font-size: 1.55rem;
+  }
+
+  .pfp-page-title p {
+    font-size: 0.92rem;
   }
 
   .pfp-card {
-    padding: 1.1rem;
+    padding: 1rem 0.9rem;
     border-radius: 16px;
+    margin-bottom: 1rem;
+  }
+
+  .pfp-card-head {
+    gap: 0.5rem;
+  }
+
+  .pfp-form {
+    gap: 0.8rem;
   }
 
   .pfp-form-row {
     grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .pfp-form-inline {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pfp-form-inline .pfp-field {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .pfp-form-inline .pfp-btn {
+    width: 100%;
+  }
+
+  .pfp-button-row {
+    gap: 0.5rem;
+  }
+
+  .pfp-button-row .pfp-btn {
+    flex: 1 1 auto;
+  }
+
+  .pfp-upload-buttons {
+    width: 100%;
+  }
+
+  .pfp-upload-buttons .pfp-btn {
+    flex: 1 1 auto;
+  }
+
+  .pfp-stats {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+  }
+
+  .pfp-stat-card {
+    padding: 0.9rem 1rem;
+    border-radius: 16px;
   }
 
   .pfp-stat-value {
@@ -1082,15 +1198,191 @@
     min-height: 46px;
   }
 
+  .pfp-preview-row {
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
+
+  .pfp-filter-form {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
   .pfp-filter-actions {
     width: 100%;
   }
 
   .pfp-filter-actions .pfp-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+
+  /* Tables become stacked cards: each row is a card and each cell shows its
+     column name from data-label. No sideways scrolling needed. */
+  .pfp-table-wrap {
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .pfp-table {
+    min-width: 0;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: transparent;
+    font-size: 0.9rem;
+  }
+
+  .pfp-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .pfp-table,
+  .pfp-table tbody,
+  .pfp-table tr,
+  .pfp-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .pfp-table tbody tr,
+  .pfp-table tbody tr:nth-child(even) {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    margin-bottom: 0.65rem;
+    padding: 0.2rem 0.85rem;
+  }
+
+  .pfp-table td {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 0.5rem 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .pfp-table td:last-child {
+    border-bottom: none;
+  }
+
+  .pfp-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #71378a;
+    margin-bottom: 0.12rem;
+  }
+
+  .pfp-table td.pfp-num {
+    text-align: left;
+    white-space: normal;
+  }
+
+  .pfp-table td.pfp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .pfp-table td.pfp-actions::before {
+    flex: 0 0 100%;
+    margin-bottom: 0;
+  }
+
+  .pfp-table td.pfp-actions .pfp-inline-form {
     flex: 1 1 auto;
+    margin: 0;
+  }
+
+  .pfp-table td.pfp-actions .pfp-btn {
+    min-height: 40px;
+  }
+
+  .pfp-table td.pfp-actions .pfp-inline-form .pfp-btn {
+    width: 100%;
+  }
+
+  .pfp-table td.pfp-actions .pfp-password-form {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+
+  .pfp-table td.pfp-actions .pfp-password-form input {
+    flex: 1 1 150px;
+    max-width: none;
+    min-height: 40px;
+  }
+
+  .pfp-table td.pfp-empty {
+    text-align: center;
+    padding: 1rem 0.25rem;
+  }
+
+  .pfp-table td.pfp-empty::before,
+  .pfp-table td[colspan]::before {
+    display: none;
+  }
+
+  .pfp-table .pfp-credit-list {
+    margin-top: 0.1rem;
   }
 
   .pfp-chooser-main {
-    padding-top: 2rem;
+    padding-top: 1.5rem;
+  }
+
+  /* Login pages */
+  .pfp-login-body {
+    padding: 1rem 0.75rem 0;
+  }
+
+  .pfp-login-header {
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .pfp-login-home {
+    gap: 0.75rem;
+  }
+
+  .pfp-login-logo {
+    width: 54px;
+    height: 54px;
+  }
+
+  .pfp-login-brand {
+    font-size: 1.25rem;
+  }
+
+  .pfp-login-site-label {
+    font-size: 0.74rem;
+  }
+
+  .pfp-footer {
+    margin-top: 1.5rem;
+    padding: 0.75rem 0.25rem 1rem;
+  }
+
+  .pfp-footer-card {
+    padding: 1rem 1.05rem;
+    border-radius: 16px;
+    font-size: 0.86rem;
   }
 }

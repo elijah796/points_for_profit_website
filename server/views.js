@@ -43,12 +43,21 @@ function pageHead(title) {
 </head>`;
 }
 
-function publicFooter() {
+function publicFooter({ contact = false } = {}) {
+  const contactCard = contact
+    ? `
+  <div class="pfp-footer-card pfp-footer-contact">
+    <p><strong>Contact Points For Profit</strong></p>
+    <p>Office: <a href="tel:541-791-2901">541-791-2901</a> · Cell: <a href="tel:541-990-2324">541-990-2324</a></p>
+    <p>Email: <a href="mailto:lbeck@inspiritmarketing.com">lbeck@inspiritmarketing.com</a></p>
+    <p><a href="https://maps.app.goo.gl/QM395dhr7BTtMDBi8" target="_blank" rel="noopener noreferrer">250 Broadalbin St SW Suite #215, Albany, OR 97321</a></p>
+  </div>`
+    : '';
   return `<footer class="pfp-footer">
   <div class="pfp-footer-card">
     <p><strong>Points For Profit</strong> · Albany, Oregon</p>
     <p>Shop Local. Serve Local. Sustain Local.</p>
-  </div>
+  </div>${contactCard}
 </footer>`;
 }
 
@@ -58,16 +67,18 @@ function loginLayout({ site, title, body }) {
   return `${pageHead(title)}
 <body class="pfp-body pfp-login-body pfp-site-${site}">
   <header class="pfp-login-header">
-    <img src="/images/points_for_profit_logo.webp" alt="Points For Profit logo" class="pfp-login-logo">
-    <div>
-      <div class="pfp-login-brand">Points For Profit</div>
-      <div class="pfp-login-site-label">${siteLabel}</div>
-    </div>
+    <a class="pfp-login-home" href="/" aria-label="Back to the Points For Profit home page">
+      <img src="/images/points_for_profit_logo.webp" alt="Points For Profit logo" class="pfp-login-logo">
+      <span class="pfp-login-brand-text">
+        <span class="pfp-login-brand">Points For Profit</span>
+        <span class="pfp-login-site-label">${siteLabel}</span>
+      </span>
+    </a>
   </header>
   <main class="pfp-login-main">
     ${body}
   </main>
-  ${publicFooter()}
+  ${publicFooter({ contact: true })}
 </body>
 </html>`;
 }
@@ -174,6 +185,7 @@ function loginPage({ site, notice, error, email }) {
         <button type="submit" class="pfp-btn pfp-btn-primary pfp-btn-block">Log in</button>
       </form>
       <p class="pfp-login-help">${site === 'nonprofit' ? 'Need an account? Ask the Points For Profit manager to create one for your organization.' : 'Manager accounts are created by Points For Profit.'}</p>
+      <p class="pfp-login-back"><a class="pfp-btn pfp-btn-light pfp-btn-block" href="/">Back to the Points For Profit home page</a></p>
     </section>`,
   });
 }
