@@ -28,6 +28,10 @@ Two separate sites with separate login pages and separate accounts:
   footer (office phone, cell phone, email, address). The contact details are
   repeated in `server/views.js` (`publicFooter`), `login.html`, and `404.html`;
   update all three when they change.
+- Both logged-in sites also have a **Main Site** link in the top bar, next to
+  **Log out**. It opens the public home page (`/`) in the same tab and does not
+  log the user out. The session stays active, so the browser **Back** button
+  returns to the signed-in site.
 - Businesses have **no accounts and no view**. They only appear as names in the
   organization list. There is no public sign-up, guest, demo, or read-only
   access.
@@ -194,7 +198,9 @@ The snapshot is generated from the sheet, not typed by hand.
    organization's own receipts with receipt image link, base, bonus, and total
    points; sort by date, amount, or organization name; filter by organization;
    edit and delete own receipts.
-5. **Log out** ends the session.
+5. **Main Site** in the top bar opens the public website home page (`/`). The
+   session stays active.
+6. **Log out** ends the session.
 
 A nonprofit account only sees receipts credited to its own organization.
 Manager receipts credited to that nonprofit also appear in its totals and
@@ -237,7 +243,9 @@ manager-uploaded line because `owner_type` is `manager`).
    manager accounts), reset any account's password, and remove access. Removing
    access deactivates the account and ends its sessions; the receipts it logged
    stay in history. The manager cannot remove their own account.
-8. **Log out** ends the session.
+8. **Main Site** in the top bar opens the public website home page (`/`). The
+   session stays active.
+9. **Log out** ends the session.
 
 ---
 

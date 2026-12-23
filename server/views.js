@@ -115,6 +115,7 @@ function appLayout({ site, title, user, active, body, scripts = '' }) {
     </a>
     <div class="pfp-nav-links">
       ${navHtml}
+      <a class="pfp-nav-link pfp-nav-home" href="/" title="Open the main Points For Profit website home page. You stay logged in.">Main Site</a>
       <form method="post" action="/${site}/logout" class="pfp-logout-form">
         <button type="submit" class="pfp-btn pfp-btn-light pfp-btn-small">Log out</button>
       </form>
