@@ -23,6 +23,11 @@ Two separate sites with separate login pages and separate accounts:
 - The public site has one small **“Log in”** link in the navigation (desktop and
   mobile) on `index.html`, `businesses.html`, and `Non-Profits.html`. It opens
   `login.html`, which has two choices: **Nonprofit** and **Manager**.
+- The login pages (`/manager/login`, `/nonprofit/login`), the `login.html`
+  chooser, and `404.html` show a link back to the home page and the contact
+  footer (office phone, cell phone, email, address). The contact details are
+  repeated in `server/views.js` (`publicFooter`), `login.html`, and `404.html`;
+  update all three when they change.
 - Businesses have **no accounts and no view**. They only appear as names in the
   organization list. There is no public sign-up, guest, demo, or read-only
   access.
